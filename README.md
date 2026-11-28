@@ -90,8 +90,14 @@ You need:
    py -3 ..\pcrecomp\tools\drm\steamstub.py game\Z_XVT__.EXE work\xvt.exe
    py -3 ..\pcrecomp\tools\drm\steamstub.py game\BalanceOfPower\Z_XVT__.EXE work\bop.exe
    ```
-   Each prints the stub it found (`SteamStub 3.x: app ...`) and
-   `wrote work\xvt.exe` (or `bop.exe`).
+   The first prints:
+   ```
+   SteamStub 3.x (signature 0xC0DEC0DE): app 361690, header 0x00880220
+     .text 0x00401000+0x11E800 decrypted (AES-256-CBC); OEP 0x00503990
+   wrote work\xvt.exe
+   ```
+   and the second the same for Balance of Power (`header 0x00BDC220`,
+   `.text 0x00401000+0x116400`, `OEP 0x00508B60`).
 3. Catalog and lift them:
    ```
    py -3 ..\pcrecomp\tools\disasm\disasm32.py work\xvt.exe -o work\functions.json
