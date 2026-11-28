@@ -17,3 +17,8 @@
 - [x] Remaster checked in XvT and BoP: scaling, HD textures, texture dump, mod files, virtual stick, sound
 - [ ] A real pad and mouse flying in XvT
 - [ ] Everything else on X-Wing's and TIE Fighter's remaster roadmaps
+
+## Out of scope
+- Shipping X-Wing vs TIE Fighter's or Balance of Power's files, or anything
+  generated from them (lifted C, disassembly, catalogs, symbol maps): you
+  build from your own copy.
