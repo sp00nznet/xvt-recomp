@@ -3,7 +3,7 @@
   "repo": "sp00nznet/xvt-recomp",
   "accent": "#3a6fd8",
   "note": {
-    "windows": "Point it at your Steam copy (the folder holding Z_XVT__.EXE). The first build takes 20 to 40 minutes and about 3 GB. Python and the Visual Studio Build Tools are installed if they are missing; the Build Tools are about 3 GB and add 15 to 30 minutes, and Windows asks for permission once."
+    "windows": "Point it at your Steam copy (the folder holding Z_XVT__.EXE). The first build takes about an hour and 1.6 GB. Python and the Visual Studio Build Tools are installed if they are missing; the Build Tools are about 3 GB and add 5 to 15 minutes, and Windows asks for permission once."
   },
   "game": {
     "name": "Star Wars: X-Wing vs TIE Fighter (Steam)",

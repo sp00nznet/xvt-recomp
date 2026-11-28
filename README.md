@@ -52,15 +52,16 @@ downloaded for you; everything is built on your machine from your copy.
 2. Open it. It finds your game in Steam, or you point it at the folder.
 3. Press **Build my recomp**, and when it's done, **Play**.
 
-The first build takes 20 to 40 minutes and about 3 GB; it installs what it
-needs (Python, and Visual Studio's Build Tools, asking Windows for permission
-once). The installer isn't signed yet: SmartScreen asks first (**More info**,
-then **Run anyway**).
+The first build takes about an hour and leaves about 1.6 GB: 67 minutes on a
+clean Windows VM with 8 threads, which includes installing what it needs
+(Python, and Visual Studio's Build Tools, about 3 GB more; Windows asks for
+permission once). The installer isn't signed yet: SmartScreen asks first
+(**More info**, then **Run anyway**).
 
 ### The setup script
 
 1. Download this repository (the green **Code** button, then **Download ZIP**)
-   and unzip it somewhere with 3 GB free.
+   and unzip it somewhere with 2 GB free.
 2. Double-click **`Setup.cmd`**.
 3. Play with `X-Wing vs TIE Fighter (recomp)` or `Balance of Power (recomp)` in that folder.
 
