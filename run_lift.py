@@ -2,7 +2,7 @@
 """X-Wing vs TIE Fighter lift driver: xvt.exe -> src/recomp/gen/.
 
 xvt.exe is X-Wing vs TIE Fighter 1.10 (Z_XVT__.EXE; MSVC, DirectDraw, base 0x00400000), the
-Steam build after Steamless removed its SteamStub wrapper, catalogued by
+Steam build after pcrecomp's tools/drm/steamstub.py removed its SteamStub wrapper, catalogued by
 disasm32 into work/functions.json. The driver is TIE Fighter's (tiefighter-recomp).
 
     py -3 run_lift.py --all
@@ -37,7 +37,7 @@ STATS = os.path.join(_HERE, 'work', 'lift_stats.json')
 # addresses: it would crash in the game, so it is refused (README).
 MODULES = [
     (os.path.join(_HERE, 'work', 'xvt.exe'), os.path.join(_HERE, 'work', 'functions.json'),
-     0x3443b997, 'Z_XVT__.EXE 1.10 from Steam, unwrapped by Steamless'),
+     0x3443b997, 'Z_XVT__.EXE 1.10 from Steam, unwrapped by pcrecomp tools/drm/steamstub.py'),
 ]
 
 # Balance of Power is its own build of the game (BalanceOfPower\Z_XVT__.EXE,
@@ -48,7 +48,7 @@ if '--bop' in sys.argv:
     STATS = os.path.join(_HERE, 'work', 'bop_lift_stats.json')
     MODULES = [
         (os.path.join(_HERE, 'work', 'bop.exe'), os.path.join(_HERE, 'work', 'bop_functions.json'),
-         0x34763fd4, 'BalanceOfPower\Z_XVT__.EXE 2.0 from Steam, unwrapped by Steamless'),
+         0x34763fd4, r'BalanceOfPower\Z_XVT__.EXE 2.0 from Steam, unwrapped by pcrecomp tools/drm/steamstub.py'),
     ]
 
 # Entries the catalog does not find (seed_from_log.py from runs).

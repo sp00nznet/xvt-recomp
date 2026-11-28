@@ -7,6 +7,12 @@ All notable changes to this project are documented here. The format follows
 ## [Unreleased]
 
 ### Added
+- `Setup.cmd` (`tools/setup.ps1`): from a download to a build in one
+  double-click. It checks the tools and asks before installing any, copies the
+  game from Steam into `game\`, removes the SteamStub DRM, catalogs, lifts and
+  builds, and leaves `X-Wing vs TIE Fighter (recomp)` and `Balance of Power (recomp)`. A rerun skips finished steps.
+- `launcher/launcher.json` and an installer workflow for recomp-launcher, run
+  on pushes to master and on `v*` tags.
 - X-Wing vs TIE Fighter 1.10 (the Steam edition, SteamStub removed with
   Steamless) lifted on TIE Fighter's host and remaster: it boots and plays the
   intro movie and the credits.
@@ -26,6 +32,8 @@ All notable changes to this project are documented here. The format follows
 - Three players fly together.
 
 ### Changed
+- The SteamStub DRM is removed with pcrecomp's `tools/drm/steamstub.py`
+  instead of Steamless, so nothing outside the toolkit is needed.
 - The CD music is played by the host (`music.c`), decoding `Music\TrackNN.ogg`
   with the game folder's `libvorbisfile-3.dll`, instead of the Steam edition's
   `WIN32.dll`, whose player thread raced the game's stop and play and

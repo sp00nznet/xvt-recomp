@@ -43,26 +43,55 @@ Fighter*: the folder `STAR WARS X-Wing vs TIE Fighter`, with Balance of Power
 in its `BalanceOfPower` folder. Nothing from the game is in this repository or
 downloaded for you; everything is built on your machine from your copy.
 
-You also need:
+### The installer (easiest)
 
-- Visual Studio 2022 (any edition, or the Build Tools) with the C++ x86 tools,
-  CMake 3.20 or later and Ninja;
-- Python 3 with the `capstone` module;
-- [pcrecomp](https://github.com/sp00nznet/pcrecomp), cloned beside this
-  folder (`..\pcrecomp`);
-- [Steamless](https://github.com/atom0s/Steamless), to unwrap the SteamStub
-  DRM from your copy.
+1. Download `XvT-Recomp-Installer-windows-x64.exe`: from the
+   [releases](https://github.com/sp00nznet/xvt-recomp/releases) once there is one, until then from the newest run
+   of the [installer workflow](https://github.com/sp00nznet/xvt-recomp/actions/workflows/installer.yml) (signed
+   in to GitHub, under **Artifacts**).
+2. Open it. It finds your game in Steam, or you point it at the folder.
+3. Press **Build my recomp**, and when it's done, **Play**.
+
+The first build takes 20 to 40 minutes and about 3 GB; it installs what it
+needs (Python, and Visual Studio's Build Tools, asking Windows for permission
+once). The installer isn't signed yet: SmartScreen asks first (**More info**,
+then **Run anyway**).
+
+### The setup script
+
+1. Download this repository (the green **Code** button, then **Download ZIP**)
+   and unzip it somewhere with 3 GB free.
+2. Double-click **`Setup.cmd`**.
+3. Play with `X-Wing vs TIE Fighter (recomp)` or `Balance of Power (recomp)` in that folder.
+
+The script asks before installing anything, finds the game in Steam
+(`Setup.cmd -GameDir <folder>` names it; `-Yes` answers yes to everything),
+copies it into `game\`, removes the SteamStub DRM from your copy, catalogs, lifts and builds both games,
+and makes the shortcut. A rerun skips finished steps; if it stops, it says why
+in one sentence, and the details are in `setup.log`.
 
 ### Step by step
 
+You need:
+
+- Visual Studio 2022 (any edition, or the Build Tools) with the C++ x86 tools;
+  CMake and Ninja come with them;
+- Python 3.10 or later with `pefile`, `capstone` and `cryptography`
+  (`py -3 -m pip install pefile capstone cryptography`);
+- [pcrecomp](https://github.com/sp00nznet/pcrecomp), cloned beside this
+  folder (`..\pcrecomp`).
+
 1. Copy the Steam folder `STAR WARS X-Wing vs TIE Fighter` into `game/`.
-2. Unwrap the SteamStub DRM from both executables with Steamless:
+2. Remove the SteamStub DRM from both executables with pcrecomp's
+   `steamstub.py`, which decrypts the code with the key the stub carries
+   (statically: nothing is run):
    ```
-   Steamless.CLI.exe game\z_xvt__.exe
-   move game\z_xvt__.exe.unpacked.exe work\xvt.exe
-   Steamless.CLI.exe game\BalanceOfPower\z_xvt__.exe
-   move game\BalanceOfPower\z_xvt__.exe.unpacked.exe work\bop.exe
+   mkdir work
+   py -3 ..\pcrecomp\tools\drm\steamstub.py game\Z_XVT__.EXE work\xvt.exe
+   py -3 ..\pcrecomp\tools\drm\steamstub.py game\BalanceOfPower\Z_XVT__.EXE work\bop.exe
    ```
+   Each prints the stub it found (`SteamStub 3.x: app ...`) and
+   `wrote work\xvt.exe` (or `bop.exe`).
 3. Catalog and lift them:
    ```
    py -3 ..\pcrecomp\tools\disasm\disasm32.py work\xvt.exe -o work\functions.json
@@ -75,6 +104,11 @@ You also need:
 4. Build: `build.cmd` (Visual Studio 2022, x86 tools).
 5. Run: `build\xvtrecomp.exe --run`, or `build\boprecomp.exe --run` for
    Balance of Power.
+
+Usual trip-ups: `py` is the Python launcher; if only `python` answers, use
+that. The Microsoft Store's `python` alias opens the Store instead of running
+Python (turn it off in Settings, Apps, Advanced app settings, App execution
+aliases). A new install changes PATH only in a new window.
 
 ### Multiplayer
 
