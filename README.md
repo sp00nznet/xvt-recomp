@@ -180,7 +180,7 @@ Everything in [TIE Fighter's table](https://github.com/sp00nznet/tiefighter-reco
 
 ## Documentation
 
-- [docs/flight_script.txt](docs/flight_script.txt): the `--keys` script from the pilot roster to Gunnery Training, for both hosts
+- [docs/flight_script.txt](docs/flight_script.txt): the `--keys` script from the pilot roster to Gunnery Training, for both hosts, and the test run of the unskipped intro films
 - [ROADMAP.md](ROADMAP.md), [CHANGELOG.md](CHANGELOG.md), [CONTRIBUTING.md](CONTRIBUTING.md)
 
 ## License

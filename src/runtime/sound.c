@@ -78,6 +78,30 @@ void sound_watch(void* ds) {
     if (vt[3] != (void*)hook_Create) g_create = (create_t)vt_set(vt, 3, hook_Create);
 }
 
+/* Balance of Power's smackw32.dll feeds a film's sound from two threads (its
+ * own 75 ms timer, and the game in SmackWait) behind a counter it adds to and
+ * takes from without a lock. On more than one processor an update gets lost,
+ * the counter never reads zero again, nothing feeds the sound again and the film
+ * waits for it for good. The two updates, made atomic in place, in memory. */
+void smack_fix(void* dll) {
+    static const uint8_t in[] = { 0xA1, 0, 0, 0, 0, 0x40, 0xA3, 0, 0, 0, 0, 0x53, 0x56, 0x83, 0xF8, 1 };
+    static const uint8_t out[] = { 0xA1, 0, 0, 0, 0, 0x5D, 0x48, 0x5F, 0x5E, 0xA3, 0, 0, 0, 0, 0x5B };
+    uint8_t* a = (uint8_t*)dll + 0x8E23, *b = (uint8_t*)dll + 0x92E5;
+    uint8_t enter[] = { 0x6A, 1, 0x58, 0xF0, 0x0F, 0xC1, 0x05, 0, 0, 0, 0, 0x53, 0x56, 0x83, 0xF8, 0 };   /* push 1; pop eax; lock xadd [n],eax; ..; cmp eax,0 */
+    uint8_t leave[] = { 0xF0, 0xFF, 0x0D, 0, 0, 0, 0, 0x5D, 0x5F, 0x5E, 0x90, 0x90, 0x90, 0x90, 0x5B };   /* lock dec [n]; pops */
+    IMAGE_NT_HEADERS* nt = dll ? (IMAGE_NT_HEADERS*)((uint8_t*)dll + ((IMAGE_DOS_HEADER*)dll)->e_lfanew) : NULL;
+    DWORD old;
+    if (!nt || nt->FileHeader.TimeDateStamp != 0x3464A6FD) return;   /* another version: left alone */
+    memcpy(enter + 7, a + 1, 4), memcpy(leave + 3, b + 1, 4);        /* the counter's address, as loaded */
+    for (int i = 0; i < sizeof in; i++) if (in[i] && a[i] != in[i]) return;
+    for (int i = 0; i < sizeof out; i++) if (out[i] && b[i] != out[i]) return;
+    VirtualProtect(a, 0x500, PAGE_EXECUTE_READWRITE, &old);
+    memcpy(a, enter, sizeof enter), memcpy(b, leave, sizeof leave);
+    VirtualProtect(a, 0x500, old, &old);
+    FlushInstructionCache(GetCurrentProcess(), a, 0x500);
+    printf("[sound] smackw32: the film's sound counter made atomic\n");
+}
+
 void sound_report(void) {
     printf("[sound] %ld buffers, %ld plays, %ld writes, loudest sample %ld of 32767\n",
            g_buffers, g_plays, g_unlocks, g_peak);

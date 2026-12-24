@@ -45,6 +45,14 @@ All notable changes to this project are documented here. The format follows
   added; the roadmap says what is out of scope.
 
 ### Fixed
+- The intro films play to the end when nobody presses Esc. The film decoder's
+  calls to `timeGetTime` now and then ran the main thread's last Windows call
+  instead (`PeekMessageA`), which took 20 bytes off its stack each time until
+  it crashed. Fixed in pcrecomp (a tail jump to an import); Setup asks for it.
+- Balance of Power's opening film no longer freezes after a few seconds. The
+  game's own `smackw32.dll` feeds the film's sound from two threads behind a
+  counter without a lock, and stopped for good when they met; the host makes
+  the counter atomic in memory.
 - softdd: text and pictures the game draws with GDI on an 8-bit surface get
   the current palette. The surface kept the colors it was made with, often
   from before the palette was set. Found by

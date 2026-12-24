@@ -136,8 +136,9 @@ if (-not (Test-Path (Join-Path $T 'lift\lift32.py'))) {
 # What this build needs from the toolkit (all on main), each found by a file
 # and, where an older checkout has the file without it, by a line it adds.
 # steamstub.py's V3_COPY_LOOP came with the 3.x forms these Steam builds use
-# (pcrecomp#207).
+# (pcrecomp#207). Without the tail jump fix the intro films crash.
 $need = @(@('the native32 runtime', 'runtime\native32\native32.c', ''),
+          @('the fix for tail jumps to imports', 'runtime\recomp32\recomp_types.h', 'recomp_yield_hook(); _fn = recomp_resolve(_va);'),
           @('the SteamStub remover for these Steam builds', 'tools\drm\steamstub.py', 'V3_COPY_LOOP'),
           @('the catalog', 'tools\disasm\disasm32.py', ''))
 function Missing { @($need | Where-Object {

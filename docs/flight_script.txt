@@ -8,3 +8,18 @@ Esc goes to the front end (fronttxt.txt). The first pilot in the roster is at
 Training Exercises with Gunnery Training chosen (1TA01BF.TIE). The bottom-left
 button (37,437) is Begin, then Next through the briefing to Craft Selection,
 then Fly.
+
+The test run that plays the intro films unskipped (about 90 seconds), then the
+credits and the front end:
+
+build\xvtrecomp.exe --run --headless --sound-log --watchdog 130 --shot 35 work/film.bmp --keys "on:credits.txt,4:shot=work/credits.bmp,6:esc,on:fronttxt.txt,5:shot=work/front.bmp"
+
+The log must show amovie\a.wrk to j.wrk opened (the ten films SCRIPTA.TXT
+lists), then credits.txt and fronttxt.txt, and no fault. Run it a few times:
+the crash it guards against (a decoder thread losing its stack) came at a
+different film each time.
+
+For Balance of Power run boprecomp.exe with the same switches. Its log must
+show "smackw32: the film's sound counter made atomic" and writes that go on
+counting up through movies\Opening.smk; before that fix they stopped after a
+few seconds and the film stood still.

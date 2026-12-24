@@ -1020,6 +1020,9 @@ int main(int argc, char** argv) {
     /* MUSIC.dll comes from the game folder. */
     SetDllDirectoryA(game_full);
     if (native32_bind(IMAGE_BASE, g_shims, (int)(sizeof g_shims / sizeof g_shims[0]))) return 1;
+#ifdef XVT_BOP
+    smack_fix(GetModuleHandleA("smackw32.dll"));
+#endif
     printf("  guest command line %s\n", g_guest_cmdline);
     if (!run) {
         printf("\n(dry run: image mapped and bound; --run enters 0x%08X)\n", tf_entry_va);
