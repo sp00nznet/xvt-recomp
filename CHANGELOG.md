@@ -45,6 +45,10 @@ All notable changes to this project are documented here. The format follows
   added; the roadmap says what is out of scope.
 
 ### Fixed
+- softdd: text and pictures the game draws with GDI on an 8-bit surface get
+  the current palette. The surface kept the colors it was made with, often
+  from before the palette was set. Found by
+  [@CodaLilitari](https://github.com/CodaLilitari) (sp00nznet/swgb-recomp#8).
 - Balance of Power clears depth to its far plane (0 under its GREATER depth
   test), so the drone shows; the remaster's features checked in both games.
 - DirectPlay sends each message whole, one sender at a time.
