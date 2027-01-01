@@ -45,6 +45,8 @@ All notable changes to this project are documented here. The format follows
   added; the roadmap says what is out of scope.
 
 ### Fixed
+- The game no longer thinks every key is held down on a PC that has been up
+  for 25 to 50 days. The roster asked to delete the pilot by itself there.
 - The intro films play to the end when nobody presses Esc. The film decoder's
   calls to `timeGetTime` now and then ran the main thread's last Windows call
   instead (`PeekMessageA`), which took 20 bytes off its stack each time until
